@@ -1,0 +1,14 @@
+[Unit]
+Description=Validate and deploy Ghassan website
+After=network-online.target nginx.service php7.2-fpm.service
+[Service]
+Type=oneshot
+User=ghassan-deploy
+Group=ghassan-deploy
+ExecStart=/usr/local/libexec/ghassan-deploy
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/ghassan-deploy /var/www/ghassan
+TimeoutStartSec=180
