@@ -1,0 +1,7 @@
+.env*
+.idea/
+.DS_Store
+Thumbs.db
+*.pem
+*.key
+*.tar.gz
