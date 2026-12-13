@@ -13,3 +13,13 @@ The service and script under ops are copies for review. Changing them in Git doe
 - Pause with `systemctl stop ghassan-deploy.timer` and confirm the service is idle.
 - Inspect `/var/lib/ghassan-deploy/hold` after failure. Verify the current symlink and origin, then fix main with a new commit before removing the hold and starting the timer.
 - For an emergency rollback with the timer stopped and service idle, as ghassan-deploy in /var/www/ghassan create a temporary symlink to a known good releases/<commit> directory and atomically rename it over current with mv -Tf. Check the origin before resuming. Never commit credentials or backup archives.
+
+## Verify a rollout
+
+Compare the SHA at the tip of main with the final directory name shown by
+`readlink /var/www/ghassan/current`. Allow one polling interval plus the
+health check. To trigger the same checks immediately, run
+`systemctl start ghassan-deploy.service` on the Linode.
+A successful oneshot service returns to inactive between checks. Inspect
+`systemctl show ghassan-deploy.service -p Result` for the outcome.
+The HTTP check does not submit a contact form or test mailbox delivery.
